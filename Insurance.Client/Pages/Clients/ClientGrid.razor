@@ -1,0 +1,228 @@
+﻿@page "/clients"
+
+<LoadingPanel IsLoading="@LoadingHandler.IsLoading"/>
+
+<section class="flex flex-col gap-2">
+
+    <header class="flex justify-between items-center">
+        <section class="flex flex-col gap-4">
+            <section class="flex items-center gap-2">
+                <ResetFilterButton OnResetClick="OnReset"/>
+              <SearchBox OnSearch="OnSearch"/>
+              <button class="uppercase text-xxxs tracking-wide bg-sky-200 text-sky-600 px-2 rounded"
+                      @onclick="() => OnFilter(Filter.Prospect)">
+                  Prospect
+              </button>
+              <button class="uppercase text-xxxs tracking-wide bg-orange-200 text-orange-600 px-2 rounded"
+                      @onclick="() => OnFilter(Filter.Client)">
+                  Client
+              </button>
+              <button class="uppercase text-xxxs tracking-wide bg-rose-200 text-rose-600 px-2 rounded"
+                      @onclick="() => OnFilter(Filter.Cancelled)">
+                  Cancelled
+              </button>
+          </section>
+
+            @if (_showPersonal)
+            {
+                <button class="w-fit flex items-center gap-1 uppercase text-xxxs bg-gray-800 text-white tracking-wide px-2 py-1 rounded-md shadow-lg"
+                        @onclick="@(() => _showPersonal = !_showPersonal)">
+                    Showing Personal
+                    <i class="ri-arrow-up-down-line"></i>
+                </button>
+            }
+            else
+            {
+                <button class="w-fit flex items-center gap-1 uppercase text-xxxs bg-gray-800 text-white tracking-wide px-2 py-1 rounded-md shadow-lg"
+                        @onclick="@(() => _showPersonal = !_showPersonal)">
+                    Showing Commercial
+                    <i class="ri-arrow-up-down-line"></i>
+                </button>
+            }
+
+        </section>
+
+        <section class="flex items-center gap-4">
+            <button @onclick="OnExport">
+                <img src="@AssetProvider.Svg.Excel" class="w-6 mt-2" alt=""/>
+            </button>
+            <button class="flex items-center gap-2 bg-gray-800 text-white mt-2 py-1 px-3 rounded-md text-sm"
+                    @onclick="@(() => _componentService.SwitchState(ref _addSelectionState))">
+                <i class="ri-add-line"></i>
+                Add
+            </button>
+        </section>
+    </header>
+
+    @if (_showPersonal)
+    {
+         <div class="shadow-lg rounded-lg overflow-h-xl w-full overflow-y-auto">
+            <table class="table-fixed border-collapse min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-800 text-white sticky top-0 z-10">
+                <tr>
+                    <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Name</th>
+                    <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Status</th>
+                    <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Company</th>
+                    <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Broker</th>
+                    <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Email</th>
+                    <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Cell</th>
+                    <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider"></th>
+                    <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider"></th>
+                </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                @foreach (var item in PersonalClients)
+                {
+                    <tr class="hover:bg-gray-100 group">
+                        <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@(item.FirstName + " " + item.LastName)</td>
+                        <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.ClientStatus</td>
+                        <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.Company.Description</td>
+                        <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.Broker</td>
+                        <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.Email</td>
+                        <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.Cell</td>
+                        <td>
+                            <button class="text-xs px-4 rounded-md bg-emerald-400 text-white shadow"
+                                    @onclick="@(() => _navigationManager.NavigateTo($"/client/personal/{item.Id}"))">
+                                View
+                            </button>
+                        </td>
+                        <td>
+                            <button class="text-xs px-4 rounded-md bg-emerald-400 text-white shadow"
+                                    @onclick="@(() => _navigationManager.NavigateTo($"/signature/{item.Id}"))">
+                                Request Signature
+                            </button>
+                        </td>
+                        @* <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border"> *@
+                        @*     <button @onclick="() => OnClientSelected(item)"> *@
+                        @*         <img src="@AssetProvider.Svg.Send" class="w-6" alt=""/> *@
+                        @*     </button> *@
+                        @* </td> *@
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="shadow-lg rounded-lg overflow-h-xl w-full overflow-y-auto">
+            <table class="table-fixed border-collapse min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-800 text-white sticky top-0 z-10">
+                <tr>
+                    <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Name</th>
+                    <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Status</th>
+                     <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Broker</th>
+                    <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Email</th>
+                    <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Cell</th>
+                    <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider"></th>
+                    @* <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider"></th> *@
+                </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                @foreach (var item in Companies)
+                {
+                    <tr class="hover:bg-gray-100 group">
+                        <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@(item.Description)</td>
+                        <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.ClientStatus</td>
+                        <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.Broker</td>
+                        <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.Email</td>
+                        <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.Cell</td>
+                        <td>
+                            <button class="text-xs px-4 rounded-md bg-emerald-400 text-white shadow"
+                                    @onclick="@(() => _navigationManager.NavigateTo($"/client/commercial/{item.Id}"))">
+                                View
+                            </button>
+                        </td>
+                        @* <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border"> *@
+                        @*     <button @onclick="() => OnCommercialClientSelected(item)"> *@
+                        @*         <img src="@AssetProvider.Svg.Send" class="w-6" alt=""/> *@
+                        @*     </button> *@
+                        @* </td> *@
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+
+</section>
+
+<BasicModal Title="Add New Client" IsOpen="@_addSelectionState" OnClose="@(() => _componentService.SwitchState(ref _addSelectionState))">
+    <Content>
+        @if (_addSelectionState)
+        {
+            <section class="flex flex-col gap-1">
+                <div class="flex gap-2">
+                    <div class="flex gap-3">
+                        <span>Personal:</span>
+                        <input type="radio" name="option" @onclick="OnPersonalSelected"/>
+                    </div>
+                    <div class="flex gap-3">
+                        <span>Commercial:</span>
+                        <input type="radio" name="option" @onclick="OnCommercialSelected"/>
+                    </div>
+                </div>
+                @* @switch (OnSelectedType) *@
+                @* { *@
+                @*     case SelectedType.Personal: *@
+                @*         <AddPersonalClient OnSubmitComplete="OnCreateCompleted"/> *@
+                @*         break; *@
+                @*     case SelectedType.Commercial: *@
+                @*         <AddCommercialClient OnSubmitComplete="OnCreateCompleted"/> *@
+                @*         break; *@
+                @* } *@
+            </section>
+        }
+    </Content>
+</BasicModal>
+
+<WizardModal IsOpen="@_addModalState">
+    <Content>
+        @if (_addModalState)
+        {
+            <AddPersonalClientWizard OnSubmitComplete="OnPersonalCreateCompleted"
+                                     OnCancel="@(() => _componentService.SwitchState(ref _addModalState))"/>
+        }
+    </Content>
+</WizardModal>
+
+<WizardModal IsOpen="@_addCommercialModalState">
+    <Content>
+        @if (_addCommercialModalState)
+        {
+            <AddCommercialClientWizard OnSubmitComplete="OnCommercialCreateCompleted"
+                OnCancel="@(() => _componentService.SwitchState(ref _addCommercialModalState))"/>
+        }
+    </Content>
+</WizardModal>
+
+<BasicModal Title="@SelectedClient.Name" IsOpen="@_modalState" OnClose="@(() => _componentService.SwitchState(ref _modalState))">
+    <Content>
+
+        <LoadingPanel IsLoading="_isLoading" />
+
+        <section class="flex flex-col gap-4 text-sm max-w-[550px] h-fit">
+
+            <p>
+                Select the forms you would like <span class="font-semibold">@SelectedClient.Name</span>
+                to fill out.
+            </p>
+
+            <div class="flex flex-wrap content-start gap-3">
+                @foreach (var item in Forms)
+                {
+                    <div class="w-56 flex items-center gap-4 bg-white shadow-lg rounded-md px-2 py-1">
+                        <input type="checkbox" @bind-value="item.Selected" />
+                        <span>@item.Description</span>
+                    </div>
+                }
+            </div>
+
+            <SubmitOrCancelButton SubmitText="Send"
+                                  OnSubmitClick="FetchDataAsync"
+                                  OnCancelClick="() => _componentService.SwitchState(ref _modalState)" />
+
+        </section>
+    </Content>
+</BasicModal>
+

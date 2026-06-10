@@ -1,0 +1,89 @@
+﻿
+
+<main class="w-fit max-w-[700px] flex flex-col gap-8 p-4 doc-border">
+
+    <header class="flex items-center gap-6">
+        <img src="@AssetProvider.HRSLogo" alt="HRS logo">
+        <span class="text-2xl font-bold text-blue-800">DEBIT ORDER AUTHORITY</span>
+    </header>
+
+    <table class="text-sm">
+        <tbody>
+            <tr>
+                <td>Policy Holder's Surname, Initials & Title:</td>
+                <td>@Client.Name</td>
+            </tr>
+            <tr>
+                <td>Name of Account Holder:</td>
+                <td>@Client.Name</td>
+            </tr>
+            <tr>
+                <td>Bank Name:</td>
+                <td>@Client.BankName</td>
+            </tr>
+            <tr>
+                <td>Branch Name:</td>
+                <td>@Client.BranchName</td>
+            </tr>
+            <tr>
+                <td>Branch Code:</td>
+                <td>@Client.BranchCode</td>
+            </tr>
+            <tr>
+                <td>Account Number:</td>
+                <td>@Client.AccountNumber</td>
+            </tr>
+            <tr>
+                <td>Account Type:</td>
+                <td>@Client.AccountType</td>
+            </tr>
+            <tr>
+                <td>Deduction Date:</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Deduction Amount:</td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <section class="doc-border text-sm p-2">
+        <br />
+        <p>
+            I/We hereby request The Insurer (in terms of the written agreement with The Insurer)
+            to draw against my/our account whichever it is or will be to debit my/our account
+            with such amounts drawn against it by The Insurer in terms of the request.
+        </p>
+        <p>
+            I hereby warrant that all the above particulars and statements are true and complete and contain all information known to me
+            affecting the risks under the Sections to be insured and that this and any other written statement made by me or on my behalf for
+            the purpose of the proposed insurance(s) shall be at the basis of and incorporated in the contract between me and The Insurance Company.
+        </p>
+        <p class="font-semibold">
+            REMEMBER, NO LIABILITY WILL ATTACH TO THE INSURER  UNTIL THIS PROPOSAL HAS BEEN ACCEPTED
+        </p>
+    </section>
+
+    <section class="flex flex-col gap-8 text-blue-900 font-bold">
+        <span>
+            Inception date of the policy from <span class="underline font-bold px-6">@DateTime.Now.ToString("MMMM")</span> of
+            <span class="underline font-bold px-6">@DateTime.Now.ToString("dd")th</span> @DateTime.Now.ToString("yyyy")
+        </span>
+
+        <div class="flex justify-evenly">
+            <div class="flex gap-4">
+                <span class="self-end">Signature of Insured:</span>
+                <input class="input-border py-4" />
+            </div>
+            <div class="flex gap-4">
+                <span class="self-end">Date:</span>
+                <input class="input-border py-4 text-center" value="@DateTime.Now.ToString("dd MMM yyyy")" />
+            </div>
+        </div>
+
+    </section>
+
+    <span class="self-center text-xs">Strategic Insurance Systems (Pty) Ltd (Reg.No: 1998/005857/07) is an authorised Financial Services Provider - FSP no. 1007</span>
+
+</main>

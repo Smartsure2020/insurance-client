@@ -1,0 +1,30 @@
+﻿@switch (Id)
+{
+    case 1:
+        <SmartsureDebitOrder Client="@ClientDetail"/>
+        break;
+    case 2:
+        <StratysDebitOrder Client="@ClientDetail"/>
+        break;
+    case 3:
+        <BrokerAppointment Client="@ClientDetail"/>
+        break;
+    case 4:
+        <BrokerAuthorisation Client="@ClientDetail"/>
+        break;
+    case 5:
+        <FeeConsent Client="@ClientDetail"/>
+        break;
+    case 6:
+        <NewBusinessChecklist Client="@ClientDetail"/>
+        break;
+    case 7:
+        break;
+}
+
+@using Insurance.Client.Contracts.Reponses
+
+@code {
+    [Parameter] public int Id { get; set; }
+    [Parameter] public ClientDetailResponse ClientDetail { get; set; } = new();
+}

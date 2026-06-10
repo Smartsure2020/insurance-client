@@ -1,0 +1,104 @@
+﻿<main class="w-fit max-w-[700px] flex flex-col gap-8 p-4 doc-border">
+
+    <header class="flex items-center gap-6">
+        <img src="@AssetProvider.HRSLogo" alt="">
+        <span class="text-2xl font-bold text-blue-800">BROKER APPOINTMENT</span>
+    </header>
+
+    <section class="flex flex-col gap-3">
+        <span>To Whom it May Concern,</span>
+        <p>
+            I, the undersigned, <span class="underline underline-offset-2">@Client.Name</span> hereby confirm that I have appointed Holistic Risk Services (Pty) Ltd - HRS
+            as my short term insurance broker 
+            <div class="my-2"></div>
+            with effect from the <span class="underline underline-offset-1">@DateTime.Now.ToString("dd")</span> day of <span class="underline underline-offset-1">@DateTime.Now.ToString("MM")</span> @DateTime.Now.ToString("yyyy")
+        </p>
+
+        <p>
+            <span class="text-red-500">Please ensure all polices are cancelled from this date and no further debit orders are submitted.</span>
+            You are hereby authorised to provide the bearer of this note (or copy thereof) with any information that may be requested in connection with any of the policy contracts, which constitutes my insurance portfolio with your Company.
+        </p>
+    </section>
+
+    <table class="table-1">
+        <tbody>
+            <tr>
+                <td>Names & Surname</td>
+                <td>@Client.Name</td>
+            </tr>
+            <tr>
+                <td>ID Number</td>
+                <td>@Client.IdNumber</td>
+            </tr>
+            <tr>
+                <td>Cell Number</td>
+                <td>@Client.Cell</td>
+            </tr>
+            <tr>
+                <td>E-Mail</td>
+                <td>@Client.Email</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div>
+        <table class="table-2">
+            <thead>
+                <tr>
+                    <th>Name of Policy Holder</th>
+                    <th>Insurance Company</th>
+                    <th>Policy Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="opacity-0">Names & Surname</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="opacity-0">ID Number</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="opacity-0">Cell Number</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="opacity-0">E-Mail</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <section class="flex flex-col text-sm font-bold gap-1">
+        <span class="text-blue-900 underline">POPIA Requirements</span>
+        <p>
+            In order to provide you with insurance, we have to process your personal information. We will share your personal information with other
+            insurers, industry bodies, credit agencies and service providers. This includes information about your insurance, claims and premium payments.
+            We do this to provide insurance services, prevent fraud, assess claims and conduct surveys. We will treat your personal information with caution
+            and have put reasonable security measures in place to protect it. By signing this form, you agree to the processing and sharing of your personal information.
+        </p>
+    </section>
+
+    <section class="flex flex-col gap-8 text-blue-900 font-bold">
+        <div class="flex justify-evenly">
+            <div class="flex gap-4">
+                <span class="self-end">Signature of Insured:</span>
+                <input class="input-border py-4" />
+            </div>
+            <div class="flex gap-4">
+                <span class="self-end">Date:</span>
+                <input class="input-border py-4 text-center" value="@DateTime.Now.ToString("dd MMM yyyy")" />
+            </div>
+        </div>
+
+    </section>
+
+    <span class="self-center text-xs">an authorised Financial Services Provider - FSP no. 28582</span>
+
+</main>

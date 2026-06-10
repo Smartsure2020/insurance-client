@@ -1,0 +1,42 @@
+.wizard-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    overflow: hidden;
+    z-index: 1000;
+}
+
+/* Modals are popped out the of the main contents control and so to align in accordance with the content behind modals, margins are used*/
+
+.wizard-content {
+    width: 90%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin-left: 70px;
+    margin-top: 10px;
+}
+
+.show {
+    display: block;
+    animation-name: show-animation;
+    animation-duration: 1.2s;
+}
+
+.hide-wizard {
+    display: none;
+}
+
+@keyframes show-animation {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}

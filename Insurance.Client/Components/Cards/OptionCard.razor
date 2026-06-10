@@ -1,0 +1,10 @@
+﻿<button class="stock-category-card flex flex-col items-center gap-1 bg-slate-200 p-[.250rem] rounded-md">
+    <img src="@ImgSrc" class="w-4"/>
+    <span class="text-xxxs poppins">@Description</span>
+</button>
+
+@code {
+    [Parameter] public string ImgSrc { get; set; } = string.Empty;
+    [Parameter] public int Id { get; set; }
+    [Parameter] public string Description { get; set; } = string.Empty;
+}

@@ -1,0 +1,23 @@
+﻿/*.dialog-modal-hide {
+    display: none;
+}*/
+
+.loading__container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.4);
+    overflow: hidden;
+    z-index: 10000;
+}
+
+.dialog-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: none;
+    z-index: 10000;
+}

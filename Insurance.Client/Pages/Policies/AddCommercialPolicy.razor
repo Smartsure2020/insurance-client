@@ -1,0 +1,76 @@
+﻿
+<main class="flex flex-col gap-2">
+    <div class="description__box">
+        <GreenLabel Text="Insurer" Width="w-32"/>
+        <input type="text" @bind-value="@Request.Insurer"/>
+    </div>
+
+    <div class="description__box">
+        <GreenLabel Text="Policy No" Width="w-32"/>
+        <input type="text" @bind-value="@Request.PolicyNumber"/>
+    </div>
+
+    <div>
+        <GreenLabel Text="Type" Width="w-32"/>
+        <DropdownLight Selected="0" InitialOption="Select a Type"
+                       OnSelectionChange="OnCurrentInsuranceTypeSelected">
+            <Options>
+                @foreach (var item in CommercialInsuranceTypes)
+                {
+                    <option value="@item.Id">@item.Description</option>
+                }
+            </Options>
+        </DropdownLight>
+    </div>
+
+    <div>
+        <GreenLabel Text="Period" Width="w-32"/>
+        <DropdownLight Selected="0" InitialOption="Select a period"
+                       OnSelectionChange="OnCurrentInsurancePeriodSelected">
+            <Options>
+                @foreach (var item in InsurancePeriods)
+                {
+                    <option value="@item.Id">@item.Description</option>
+                }
+            </Options>
+        </DropdownLight>
+    </div>
+
+    <div class="description__box">
+        <GreenLabel Text="Premium" Width="w-32"/>
+        <input type="number" @bind-value="@Request.Premium"/>
+    </div>
+
+    <div class="description__box">
+        <GreenLabel Text="Net Premium" Width="w-32"/>
+        <input type="number" @bind-value="@Request.NetPremium"/>
+    </div>
+
+    <div class="description__box">
+        <GreenLabel Text="Sasria" Width="w-32"/>
+        <input type="number" @bind-value="@Request.Sasria"/>
+    </div>
+
+    <div class="description__box">
+        <GreenLabel Text="Assist" Width="w-32"/>
+        <input type="number" @bind-value="@Request.Assist"/>
+    </div>
+
+    <div class="description__box">
+         <GreenLabel Text="VAPS" Width="w-32"/>
+        <input type="number" @bind-value="@Request.VAPS"/>
+    </div>
+
+    <div class="description__box">
+        <GreenLabel Text="Fees" Width="w-32"/>
+        <input type="number" @bind-value="@Request.Fees"/>
+    </div>
+
+    <div class="description__box">
+        <GreenLabel Text="Total" Width="w-32"/>
+        <span>@Request.Total?.ToString("C")</span>
+    </div>
+
+    <SubmitOrCancelButton OnSubmitClick="SubmitAsync"
+                          OnCancelClick="@(async () => await OnCancel.InvokeAsync())"/>
+</main>

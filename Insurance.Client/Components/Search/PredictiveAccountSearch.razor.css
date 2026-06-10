@@ -1,0 +1,16 @@
+main {
+    min-width: 400px;
+    width: 100%;
+}
+
+input {
+    border: 1px solid rgb(203 213 225);
+    width: 100%;
+    padding-left: .6rem;
+    outline: none;
+}
+
+.selected {
+    background-color: #d2d6dc; /* Change this to your desired highlight color */
+    color: black; /* Change this to your desired text color */
+}

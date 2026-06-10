@@ -1,0 +1,11 @@
+﻿@page "/form/completion"
+
+<main class="flex flex-wrap gap-4">
+    @foreach (var item in ListData)
+    {
+        <FormCompletionCard Client="item.Client"
+                            Forms="item.Forms"
+                            Generated="item.Generated"
+                            Opened="item.Opened"/>
+    }
+</main>

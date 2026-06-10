@@ -1,0 +1,389 @@
+﻿<section id="proposal_wizard" class="container">
+    <form id="Form1">
+        <div class="flex flex-col">
+            <div class="form1__details">
+                <div class="headers">
+                    Personal Details
+                </div>
+                <div class="flex gap-6">
+                    <div class="flex flex-col gap-1">
+                        <div class="description__box">
+                            <label>Company Name</label>
+                            <input type="text" @bind-value="@Request.Description" />
+                        </div>
+
+                        <div class="description__box">
+                            <label>Registration No</label>
+                            <input type="text" @bind-value="@Request.RegNo"/>
+                        </div>
+
+                        <div class="description__box">
+                            <label>Vat No</label>
+                            <input type="text" @bind-value="@Request.VatNo"/>
+                        </div>
+
+                        <div class="description__box">
+                            <label>Contact Person</label>
+                            <input type="text" @bind-value="@Request.ContactPerson"/>
+                        </div>
+
+                        <div class="description__box">
+                            <label>Email</label>
+                            <input type="text" @bind-value="@Request.Email"/>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <div class="description__box">
+                            <label>Cell</label>
+                            <input type="text" @bind-value="@Request.Cell"/>
+                        </div>
+
+                        <div class="description__box">
+                            <label>Address One</label>
+                            <input type="text" @bind-value="@Request.AddressOne"/>
+                        </div>
+
+                        <div class="description__box">
+                            <label>Address Two</label>
+                            <input type="text" @bind-value="@Request.AddressTwo"/>
+                        </div>
+
+                        <div class="description__box">
+                            <label>Address Three</label>
+                            <input type="text" @bind-value="@Request.AddressThree"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="headers">
+                    Bank Details
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="description__box">
+                        <label>Bank</label>
+                        <input type="text" @bind-value="@Request.Bank"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Bank Acc Type</label>
+                        <input type="text" @bind-value="@Request.BankAccountType"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Bank Acc No</label>
+                        <input type="text" @bind-value="@Request.BankAccountNumber"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Branch Name</label>
+                        <input type="text" @bind-value="@Request.BranchName"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Branch Code</label>
+                        <input type="text" @bind-value="@Request.BranchCode"/>
+                    </div>
+                </div>
+
+                <div class="form1__drpdwns">
+                    <div class="btns mr-12">
+                        <button type="button" class="cancel" @onclick="@(async () => await OnCancel.InvokeAsync())">
+                            Cancel
+                            <i class="fas fa-times-circle"></i>
+                        </button>
+                        <button type="button" class="nxt" id="next1">
+                            Next
+                            <i class="fas fa-angle-double-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <form id="Form2">
+        <div class="flex flex-col">
+            <div class="flex flex-col gap-1">
+                <div class="headers">
+                    Broker And Referrer
+                </div>
+
+                <div>
+                    <label>Broker</label>
+                    <AccountDropdownLight Selected="0" InitialOption="Select a Broker"
+                                          OnSelectionChange="OnAccountSelected">
+                        <Options>
+                            @foreach (var item in Brokers)
+                            {
+                                <option value="@item.Id">@(item.FirstName + " " + item.LastName)</option>
+                            }
+                        </Options>
+                    </AccountDropdownLight>
+                </div>
+
+                <div class="description__box">
+                    <label>Referrer</label>
+                    <input type="text" @bind-value="@Request.Referrer" />
+                </div>
+
+                <div>
+                    <label>Referral Status</label>
+                    <DropdownLight Selected="0" InitialOption="Select a Referral Status"
+                                   OnSelectionChange="OnClientReferralSelected">
+                        <Options>
+                            @foreach (var item in ReferralStatuses)
+                            {
+                                <option value="@item.Id">@item.Description</option>
+                            }
+                        </Options>
+                    </DropdownLight>
+                </div>
+
+                @* Invisible and for spacing *@
+                <div class="opacity-0">
+
+                    <div class="description__box">
+                        <label>Premium</label>
+                        <input type="number"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Premium</label>
+                        <input type="number"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Net Premium</label>
+                        <input type="number"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Sasria</label>
+                        <input type="number"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Assist</label>
+                        <input type="number"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>VAPS</label>
+                        <input type="number"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Fees</label>
+                        <input type="number"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Total</label>
+                        <span></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="frm2__btns self-end mr-12">
+                <button type="button" class="cancel" @onclick="@(async () => await OnCancel.InvokeAsync())">
+                    Cancel
+                    <i class="fas fa-times-circle"></i>
+                </button>
+                <button type="button" id="prev1" class="nxt">
+                    <i class="fas fa-angle-double-left"></i>
+                    Previous
+                </button>
+                <button type="button" class="nxt" id="next2">
+                    Next
+                    <i class="fas fa-angle-double-right"></i>
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <form id="Form3">
+        <div class="flex flex-col">
+
+            <div class="flex justify-evenly gap-3">
+                <div class="flex flex-col gap-1">
+                    <div class="headers">
+                        Current Insurance
+                    </div>
+
+                    <div class="description__box">
+                        <label>Insurer</label>
+                        <input type="text" @bind-value="@Request.CurrentInsurance.Insurer" />
+                    </div>
+
+                    <div class="description__box">
+                        <label>Policy No</label>
+                        <input type="text" @bind-value="@Request.CurrentInsurance.PolicyNo" />
+                    </div>
+
+                    <div>
+                        <label>Insurance Type</label>
+                        <DropdownLight Selected="0" InitialOption="Select a Type"
+                                       OnSelectionChange="OnCurrentInsuranceTypeSelected">
+                            <Options>
+                                @foreach (var item in CommercialInsuranceTypes)
+                                {
+                                    <option value="@item.Id">@item.Description</option>
+                                }
+                            </Options>
+                        </DropdownLight>
+                    </div>
+
+                    <div>
+                        <label>Insurance Period</label>
+                        <DropdownLight Selected="0" InitialOption="Select a period"
+                                       OnSelectionChange="OnCurrentInsurancePeriodSelected">
+                            <Options>
+                                @foreach (var item in InsurancePeriods)
+                                {
+                                    <option value="@item.Id">@item.Description</option>
+                                }
+                            </Options>
+                        </DropdownLight>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Premium</label>
+                        <input type="number" @bind-value="@Request.CurrentInsurance.Premium" />
+                    </div>
+
+                    <div class="description__box">
+                        <label>Net Premium</label>
+                        <input type="number" @bind-value="@Request.CurrentInsurance.NetPremium" />
+                    </div>
+
+                    <div class="description__box">
+                        <label>Sasria</label>
+                        <input type="number" @bind-value="@Request.CurrentInsurance.Sasria" />
+                    </div>
+
+                    <div class="description__box">
+                        <label>Assist</label>
+                        <input type="number" @bind-value="@Request.CurrentInsurance.Assist" />
+                    </div>
+
+                    <div class="description__box">
+                        <label>VAPS</label>
+                        <input type="number" @bind-value="@Request.CurrentInsurance.VAPS" />
+                    </div>
+
+                    <div class="description__box">
+                        <label>Fees</label>
+                        <input type="number" @bind-value="@Request.CurrentInsurance.Fees" />
+                    </div>
+
+                    <div class="description__box">
+                        <label>Total</label>
+                        <span>@Request.CurrentInsurance.Total.ToString("C")</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="headers">
+                        Quoted Insurance
+                    </div>
+
+                    <div class="description__box">
+                        <label>Insurer</label>
+                        <input type="text" @bind-value="@Request.QuotedInsurance.Insurer"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Policy No</label>
+                        <input type="text" @bind-value="@Request.QuotedInsurance.PolicyNo"/>
+                    </div>
+
+                    <div>
+                        <label>Insurance Type</label>
+                        <DropdownLight Selected="0" InitialOption="Select a Type"
+                                       OnSelectionChange="OnQuotedInsuranceTypeSelected">
+                            <Options>
+                                @foreach (var item in CommercialInsuranceTypes)
+                                {
+                                    <option value="@item.Id">@item.Description</option>
+                                }
+                            </Options>
+                        </DropdownLight>
+                    </div>
+
+                    <div>
+                        <label>Insurance Period</label>
+                        <DropdownLight Selected="0" InitialOption="Select a period"
+                                       OnSelectionChange="OnQuotedInsurancePeriodSelected">
+                            <Options>
+                                @foreach (var item in InsurancePeriods)
+                                {
+                                    <option value="@item.Id">@item.Description</option>
+                                }
+                            </Options>
+                        </DropdownLight>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Premium</label>
+                        <input type="number" @bind-value="@Request.QuotedInsurance.Premium"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Net Premium</label>
+                        <input type="number" @bind-value="@Request.QuotedInsurance.NetPremium"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Sasria</label>
+                        <input type="number" @bind-value="@Request.QuotedInsurance.Sasria"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Assist</label>
+                        <input type="number" @bind-value="@Request.QuotedInsurance.Assist"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>VAPS</label>
+                        <input type="number" @bind-value="@Request.QuotedInsurance.VAPS"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Fees</label>
+                        <input type="number" @bind-value="@Request.QuotedInsurance.Fees"/>
+                    </div>
+
+                    <div class="description__box">
+                        <label>Total</label>
+                        <span>@Request.QuotedInsurance.Total.ToString("C")</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="frm4__btns self-end mr-12">
+                <button type="button" class="cancel" @onclick="@(async () => await OnCancel.InvokeAsync())">
+                    Cancel
+                    <i class="fas fa-times-circle"></i>
+                </button>
+                <button type="button" id="prev2" class="nxt">
+                    <i class="fas fa-angle-double-left"></i>
+                    Previous
+                </button>
+                <button type="button" class="submit" @onclick="OnSubmitAsync">
+                    Submit
+                    <i class="fas fa-angle-double-right"></i>
+                </button>
+            </div>
+        </div>
+        </form>
+
+
+    <div class="steprow">
+         <div id="progress"></div>
+         <div class="stepcol">Company Details</div>
+         <div class="stepcol"> Broker/Referrer</div>
+         <div class="stepcol">Insurance Policy</div>
+     </div>
+</section>

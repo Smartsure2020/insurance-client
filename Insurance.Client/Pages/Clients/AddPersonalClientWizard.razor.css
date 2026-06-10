@@ -1,0 +1,379 @@
+
+.container {
+    width: 75%;
+    height: 720px;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    background-color: #FFF;
+    padding: 0;
+    --label-padding: 4px;
+    --label-fs: .8rem;
+    --label-h: 30px;
+}
+
+.container form {
+    width: 100%;
+    height: 580px;
+    position: absolute;
+    top: 80px;
+    left: 40px;
+    transition: 1s;
+    padding: 0;
+    margin: 0;
+    margin-top: -30px;
+}
+
+.steprow {
+    width: 100%;
+    height: 40px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 -1px 5px -1px #000;
+    position: relative;
+}
+
+.stepcol {
+    width: 33%;
+    text-align: center;
+    color: #FFF;
+    position: relative;
+}
+
+#progress {
+    position: absolute;
+    height: 100%;
+    width: 33%;
+    background: linear-gradient(to right, #3FAEAF, #00C6AE);
+    transition: 1s;
+}
+
+#progress::after {
+    content: '';
+    height: 0;
+    width: 0;
+    border-top: 20px solid transparent;
+    border-bottom: 20px solid transparent;
+    position: absolute;
+    right: -20px;
+    top: 0;
+    border-left: 20px solid transparent;
+}
+
+label {
+    height: 35px;
+    width: 130px;
+    padding: 6px;
+    background: linear-gradient(to right, #3072c6, #3e7dd0, #3072c6, #3072c6);
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #FFF;
+    text-align: center;
+}
+
+.headers {
+    background: linear-gradient(to right top, #17375e, #183153);
+    height: 40px;
+    line-height: 40px;
+    width: 90%;
+    padding-left: 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #FFF;
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+
+/* Form 1 Container */
+
+
+.form1__container {
+    display: grid;
+    grid-template-rows: 40px 1fr 50px;
+    grid-template-columns: 90%;
+    grid-template-areas:
+        "header"
+        "details"
+        "btns";
+    padding: 0;
+}
+
+label {
+    height: var(--label-h);
+    width: 130px;
+    padding: var(--label-padding);
+    background: linear-gradient(to right, #3072c6, #3e7dd0, #3072c6, #3072c6);
+    border-radius: 4px;
+    font-size: var(--label-fs);
+    font-weight: bold;
+    color: #FFF;
+    text-align: center;
+}
+
+header {
+    grid-area: header;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 8px;
+    width: 70%;
+}
+
+header .limited {
+    height: var(--label-h);
+    width: 130px;
+    padding: var(--label-padding);
+    background: linear-gradient(to right, #3072c6, #3e7dd0, #3072c6, #3072c6);
+    border-radius: 4px;
+    font-size: var(--label-fs);
+    font-weight: bold;
+    color: #FFF;
+    text-align: center;
+}
+
+header label {
+    height: 20px;
+    width: 20px;
+    padding-bottom: 12px;
+    background: linear-gradient(to right, #3072c6, #3e7dd0, #3072c6, #3072c6);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #FFF;
+    text-align: center;
+    margin-left: 15px;
+}
+
+form input {
+    height: 30px;
+    outline: none;
+    background: transparent;
+    border-radius: 4px;
+}
+
+input[type=text] {
+    border: 1px solid black;
+    border-radius: 4px;
+    width: 250px;
+}
+
+input[type=checkbox] {
+    height: 15px;
+    width: 15px;
+    margin-bottom: 8px;
+    margin-left: 10px;
+}
+
+input[type=date] {
+    width: 250px;
+}
+
+.required::after {
+    content: " *";
+    color: red;
+}
+
+input[type=text].description {
+    width: 750px;
+}
+
+.limited {
+    background-color: #424b63;
+}
+
+.form1__details {
+    grid-area: details;
+    padding: 0 8px;
+}
+
+.form1__drpdwns {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+.btns {
+    grid-area: btns;
+    align-self: flex-end;
+}
+
+
+/* Form 2 Container */
+
+#Form2 {
+    left: 2500px;
+}
+
+.form2__container {
+    display: grid;
+    grid-template-rows: 140px 1fr 50px;
+    grid-template-columns: 45% 45%;
+    grid-template-areas:
+        "frm2__header frm2__header"
+        "frm2__disc frm2__epcm"
+        "btns btns";
+    padding: 0;
+}
+
+.info__box {
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    margin: 15px 0;
+    width: 100%;
+}
+
+.frm2__header {
+    grid-area: frm2__header;
+}
+
+.frm2__epcm {
+    grid-area: frm2__epcm;
+    width: 90%;
+}
+
+.frm2__disc {
+    grid-area: frm2__disc;
+    width: 90%;
+}
+
+
+table {
+    align-self: center;
+}
+
+thead {
+    background-color: #17375e;
+    color: white;
+}
+
+thead tr th {
+    font-size: 14px;
+}
+
+tbody input {
+    height: 17px;
+    width: 17px;
+}
+
+tbody tr td {
+    line-height: 5px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f3f3f3;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #e9eaea;
+}
+
+tbody tr td {
+    border-top: none;
+}
+
+.frm2__btns {
+    grid-area: btns;
+    justify-self: flex-end;
+    margin-top: 50px;
+}
+
+.frm4__btns {
+    grid-area: btns;
+    justify-self: flex-end;
+    margin-top: 35px;
+}
+
+
+/* Form 3 Container */
+
+#Form3 {
+    left: 2500px;
+}
+
+.form3__container {
+    display: grid;
+    grid-template-rows: 200px 1fr 50px;
+    grid-template-columns: 45% 45%;
+    grid-template-areas:
+        "frm3__header frm3__header"
+        "frm3__costing frm3__client"
+        "btns btns";
+    padding: 0;
+}
+
+.frm3__header {
+    width: 1000px;
+}
+
+.amendment {
+    display: flex;
+}
+
+.amendment_radio {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 300px;
+}
+
+.radio__option__box {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 100px;
+}
+
+.unset {
+    all: unset;
+    height: 100%;
+}
+
+.jobdescription__box {
+    width: 900px;
+}
+
+input[type=text].jobdescription {
+    width: 700px;
+}
+
+.costing__box {
+    grid-area: frm3__costing;
+    margin-right: 10px;
+}
+
+.client__box {
+    grid-area: frm3__client;
+}
+
+.frm3__btns {
+    grid-area: btns;
+    justify-self: flex-end;
+    margin-top: 135px;
+}
+
+button {
+    height: 35px;
+    line-height: 35px;
+    width: 110px;
+    border: none;
+    outline: none;
+    border-radius: 4px;
+    color: #FFF;
+    font-weight: bold;
+}
+
+.nxt {
+    background-color: #424b63;
+}
+
+.cancel {
+    background-color: #d73a49;
+}
+
+.submit {
+    background-color: #424b63;
+}

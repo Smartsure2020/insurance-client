@@ -1,0 +1,79 @@
+﻿@page "/signature/{AccountId}"
+
+<main class="flex flex-col gap-3">
+
+    <div class="flex items-center gap-3">
+        @if (!string.IsNullOrWhiteSpace(Profile.Signature))
+        {
+            <div class="bg-slate-100 max-h-[100px]" >
+                <img src="@Profile.Signature" class="h-fit" alt=""/>
+                <button @onclick="RemoveSignature">
+                    <i class="ri-close-circle-fill text-red-500"></i>
+                </button>
+            </div>
+
+            if (_setSigned)
+            {
+                <button class="self-end w-20 bg-rose-400 text-white rounded-md"
+                        @onclick="() => _setSigned = !_setSigned">
+                    Un-sign
+                </button>
+                <button class="self-end w-20 bg-emerald-500 text-white rounded-md">
+                    Submit
+                </button>
+            }
+            else
+            {
+                <button class="self-end w-20 bg-sky-300 text-white rounded-md"
+                        @onclick="() => _setSigned = !_setSigned">
+                    Sign
+                </button>
+            }
+        }
+        else
+        {
+            <button class="self-end bg-emerald-500 text-white rounded-md"
+                    @onclick="@(() => _componentService.SwitchState(ref _signModalState))">
+                Create Signature
+            </button>
+        }
+
+    </div>
+
+    @switch (Id)
+    {
+        case 1:
+            <SmartsureDebitOrder Client="@ClientDetail"/>
+            break;
+        case 2:
+            <StratysDebitOrder Client="@ClientDetail"/>
+            break;
+        case 3:
+            <BrokerAppointment Client="@ClientDetail"/>
+            break;
+        case 4:
+            <BrokerAuthorisation Client="@ClientDetail" Signature="@Profile.Signature"
+                                 SetSigned="@_setSigned"/>
+            break;
+        case 5:
+            <FeeConsent Client="@ClientDetail"/>
+            break;
+        case 6:
+            <NewBusinessChecklist Client="@ClientDetail"/>
+            break;
+        case 7:
+            break;
+    }
+</main>
+
+<BasicModal Title="Signature"
+            IsOpen="@_signModalState"
+            OnClose="@(() => _componentService.SwitchState(ref _signModalState))">
+    <Content>
+          @if (_signModalState)
+            {
+                <AddSignature AccountId="@Profile.Id"
+                              OnSignComplete="OnSignatureAdded"/>
+            }
+    </Content>
+</BasicModal>

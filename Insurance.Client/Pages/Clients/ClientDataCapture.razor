@@ -1,0 +1,67 @@
+﻿@page "/clientdatacapture/{Key}"
+
+<main class="flex flex-col gap-3">
+    @switch (Page)
+    {
+        case PageControl.List:
+            <main class="flex flex-col gap-2">
+                <div class="overflow-x-auto max-w-[650px]">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Document</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in SelectedForms)
+                            {
+                                <tr class="bg-base-100 hover:bg-slate-200">
+                                    <td>
+                                        @if (item.Complete)
+                                        {
+                                            <img src="@AssetProvider.Svg.Checked" class="w-6" />
+                                        }
+                                        else
+                                        {
+                                            <div class="flex items-center gap-2">
+                                                <img src="@AssetProvider.Svg.Warning" class="w-6" />
+                                            </div>
+                                        }
+                                    </td>
+                                    <td>@item.Description</td>
+                                    <td>
+                                        <button class="bg-sky-400 text-white rounded-md px-3"
+                                                @onclick="() => { _selectedFormId = item.Id; Page = PageControl.Form; }">
+                                            View
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                           
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+            break;
+        case PageControl.Form:
+            <div class="flex justify-between max-w-[700px]">
+                 <button class="h-fit w-fit flex items-center gap-2 py-1 px-3 bg-white shadow-lg text-blue-600 tracking-wide tw-ft-quicksand rounded-md hover:bg-blue-600 hover:text-white"
+                         @onclick="() => Page = PageControl.List">
+                     <i class="ri-arrow-left-line"></i>
+                     Back
+                 </button>
+                <button @onclick="OnSubmit" class="bg-sky-400 text-white rounded-md px-3">
+                    Save & Submit
+                </button>
+            </div>
+           
+            <Insurance.Client.Pages.Forms.ClientForm Id="_selectedFormId"
+                                                     ClientDetail="SelectionDbType.Client" />
+            break;
+        default:
+            break;
+    }
+</main>
+

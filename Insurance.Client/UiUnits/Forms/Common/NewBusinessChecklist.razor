@@ -1,0 +1,218 @@
+﻿@page "/form/newbusinesschecklist"
+
+<main class="w-fit max-w-[700px] text-sm flex flex-col gap-8 px-1 py-3 doc-border">
+
+    <header class="flex items-center gap-6">
+        <img src="@AssetProvider.HRSLogo" alt="HRS logo">
+        <span class="text-2xl font-bold text-blue-800">NEW BUSINESS CHECKLIST</span>
+    </header>
+
+    <section class="flex flex-col gap-2">
+        <div class="flex items-center gap-24">
+            <span>Insured</span>
+            <span>@Client.Name</span>
+        </div>
+        <div class="flex items-center gap-24">
+            <span>ID Number</span>
+            <span>@Client.IdNumber</span>
+        </div>
+        <div class="flex items-center gap-24">
+            <span>Contact</span>
+            <span>@Client.Cell</span>
+        </div>
+        <div class="flex items-center gap-24">
+            <span>Risk Address</span>
+            <span>@Client.Cell</span>
+        </div>
+    </section>
+
+    <section class="flex justify-evenly">
+
+        <div class="flex gap-3">
+            <div class="flex flex-col gap-1">
+                <span>INSURER</span>
+                <span>BUSINESS TYPE</span>
+            </div>
+
+            <div class="flex flex-col">
+                <span class="brd-light">
+                    Text
+                </span>
+                <span class="brd-light">
+                    Text
+                </span>
+            </div>
+        </div>
+
+        <div class="flex gap-3">
+            <div class="flex flex-col gap-1">
+                <span>INCEPTION DATE</span>
+            </div>
+
+            <div class="flex flex-col">
+                <span class="brd-light">
+                    Text
+                </span>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="flex justify-evenly">
+
+        <div class="evenly-wide">
+            <span class="custom-border">
+                Premium Summary
+            </span>
+        </div>
+
+        <div class="evenly-wide">
+            <span class="custom-border">
+                Commision split
+            </span>
+        </div>
+
+    </section>
+
+    <section class="flex justify-evenly">
+
+        <div class="evenly-wide-norder-brd flex flex-col">
+            <div class="w-full flex justify-between">
+                <span>NET Premium</span>
+                <span class="brd-light">R</span>
+            </div>
+            <div class="w-full flex justify-between">
+                <span>SASRIA</span>
+                <span class="brd-light">R</span>
+            </div>
+            <div class="w-full flex justify-between">
+                <span>Insurer Fee</span>
+                <span class="brd-light">R</span>
+            </div>
+            <div class="w-full flex justify-between">
+                <span>HRS Fee</span>
+                <span class="brd-light">R</span>
+            </div>
+            <div class="w-full flex justify-between">
+                <span class="font-semibold">Total Premium</span>
+                <span class="brd-light">R</span>
+            </div>
+        </div>
+
+        <div class="evenly-wide-norder-brd flex flex-col">
+            <div class="w-full flex justify-between">
+                <span class="mr-1">Broker</span>
+                <span class="brd-light-md">R</span>
+                <div class="flex">
+                    <span class="brdr-light-sm"></span>
+                    <span class="brdr-light-xs">%</span>
+                </div>
+            </div>
+            <div class="w-full flex justify-between">
+                <span class="-mr-[.12rem]">Agent 1</span>
+                <span class="brd-light-md">R</span>
+                <div class="flex">
+                    <span class="brdr-light-sm"></span>
+                    <span class="brdr-light-xs">%</span>
+                </div>
+            </div>
+            <div class="w-full flex justify-between">
+                <span class="-mr-[.12rem]">Agent 2</span>
+                <span class="brd-light-md">R</span>
+                <div class="flex">
+                    <span class="brdr-light-sm"></span>
+                    <span class="brdr-light-xs">%</span>
+                </div>
+            </div>
+            <div class="w-full flex justify-between">
+                <span class="-mr-3">Acc Exec</span>
+                <span class="brd-light-md">R</span>
+                <div class="flex">
+                    <span class="brdr-light-sm"></span>
+                    <span class="brdr-light-xs">%</span>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="flex justify-between text-xs">
+
+        <div class="flex flex-col gap-2">
+            <span class="font-semibold self-center underline">Compliance Documentation</span>
+            <div class="flex justify-between">
+                <span class="max-w-[310px]">Fully completed & signed <span class="font-semibold">APPLICATION</span> if not done telephonically</span>
+                <input type="checkbox" />
+            </div>
+            <div class="flex justify-between">
+                <span class="max-w-[310px]">Copy of <span class="font-semibold">ACTIVE POLICY SCHEDULE</span> from <span class="font-semibold">DIRECT INSURER</span></span>
+                <input type="checkbox" />
+            </div>
+            <div class="flex justify-between">
+                <span class="max-w-[310px]">Completed & signed <span class="font-semibold">HRS BROKER APPOINTMENT</span></span>
+                <input type="checkbox" />
+            </div>
+            <div class="flex justify-between">
+                <span class="max-w-[310px]">Completed & signed <span class="font-semibold">RECORD OF ADVICE</span></span>
+                <input type="checkbox" />
+            </div>
+            <div class="flex justify-between">
+                <span class="max-w-[310px]">Proof of <span class="font-semibold">PREVIOUS INSURANCE</span> and <span class="font-semibold">CLAIMS HISTORY</span></span>
+                <input type="checkbox" />
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-[.8rem]">
+            <span class="font-semibold self-center underline">Additional Documentation within 30 days</span>
+            <div class="flex justify-between">
+                <span class="max-w-[310px]">Serial no's and/or IMEI no's on All Risj Items & Elec Equip</span>
+                <input type="checkbox" />
+            </div>
+            <div class="flex justify-between">
+                <span class="max-w-[310px]">VALUATION CERT on all Jewellery Items exceeding R10,000</span>
+                <input type="checkbox" />
+            </div>
+            <div class="flex justify-between">
+                <span class="max-w-[310px]">Copy of VEHICLE REGISTRATION Certificates</span>
+                <input type="checkbox" />
+            </div>
+            <div class="flex justify-between">
+                <span class="max-w-[310px]">Proof of TRACKING DEVICES fitted to vehicles</span>
+                <input type="checkbox" />
+            </div>
+            <div class="flex justify-between">
+                <span class="max-w-[310px]">Vehicle REGISTRATION and ENGINE or VIN numbers</span>
+                <input type="checkbox" />
+            </div>
+        </div>
+
+    </section>
+
+    <section class="flex flex-col">
+        <span class="font-semibold">Comments</span>
+        <textarea class="w-full h-24"/>
+    </section>
+
+    <section class="flex flex-col">
+        <span class="font-semibold">For Admin Office Use Only</span>
+        <br />
+
+        <div class="flex gap-8">
+            <div class="flex flex-col gap-1">
+                <span>Handed into Underwriting</span>
+                <span>Underwriting criteria met & accepted</span>
+                <span>Policy loaded on system & activated</span>
+            </div>
+
+            <div class="flex flex-col">
+                <span class="brd-light h-6"></span>
+                <span class="brd-light h-6"></span>
+                <span class="brd-light h-6"></span>
+            </div>
+        </div>
+       
+    </section>
+
+    <span class="self-center text-xs">Strategic Insurance Systems (Pty) Ltd (Reg.No: 1998/005857/07) is an authorised Financial Services Provider - FSP no. 1007</span>
+
+</main>

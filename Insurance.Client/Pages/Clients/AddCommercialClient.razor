@@ -1,0 +1,107 @@
+﻿<main class="w-full flex flex-col gap-10">
+    <section class="flex flex-wrap gap-10">
+        <section class="flex flex-col gap-3">
+
+            <div class="flex flex-wrap items-center gap-3">
+                <GreenLabel Text="Name" Width="w-36" />
+                <input type="text" class="h-6" @bind-value="@Request.Description" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <GreenLabel Text="Registration No" Width="w-36" />
+                <input type="text" class="h-6" @bind-value="@Request.RegNo" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <GreenLabel Text="Vat No" Width="w-36" />
+                <input type="text" class="h-6" @bind-value="@Request.VatNo" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <GreenLabel Text="Email" Width="w-36" />
+                <input type="text" class="h-6" @bind-value="@Request.Email" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <GreenLabel Text="Contact No" Width="w-36" />
+                <input type="tel" class="h-6" @bind-value="@Request.Cell" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <GreenLabel Text="Address One" Width="w-36" />
+                <input type="text" class="h-6" @bind-value="@Request.AddressOne" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <GreenLabel Text="Address Two" Width="w-36" />
+                <input type="text" class="h-6" @bind-value="@Request.AddressTwo" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <GreenLabel Text="Address Three" Width="w-36" />
+                <input type="text" class="h-6" @bind-value="@Request.AddressThree" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <GreenLabel Text="Status" Width="w-36" />
+                <DropdownLight InitialOption="Select a Status"
+                               OnSelectionChange="OnClientStatusSelected">
+                    <Options>
+                        @foreach (var item in ClientStatuses)
+                        {
+                            <option value="@item.Id">@item.Description</option>
+                        }
+                    </Options>
+                </DropdownLight>
+            </div>
+
+
+
+            <div class="flex flex-wrap items-center gap-3">
+                <GreenLabel Text="Bank Acc No" Width="w-36" />
+                <input type="text" class="h-6" @bind-value="@Request.BankAccountNumber" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <GreenLabel Text="Account Type" Width="w-36" />
+                <DropdownLight InitialOption="Select an Account Type"
+                               OnSelectionChange="OnBankTypeSelected">
+                    <Options>
+                        <option value="1">Cheque</option>
+                        <option value="2">Savings</option>
+                    </Options>
+                </DropdownLight>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <GreenLabel Text="Branch Name" Width="w-36" />
+                <input type="text" class="h-6" @bind-value="@Request.BranchName" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <GreenLabel Text="Branch Code" Width="w-36" />
+                <input type="text" class="h-6" @bind-value="@Request.BranchCode" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <GreenLabel Text="Contact Person" Width="w-36" />
+                <input type="text" class="h-6" @bind-value="@Request.ContactPerson" />
+            </div>
+
+            <p>
+                Assign the this company to an existing client's account?
+            </p>
+
+            @if (!string.IsNullOrWhiteSpace(_selectedClient))
+            {
+                <span>
+                    Selected Client: @_selectedClient
+                </span>
+            }
+
+            <PredictiveAccountSearch OnSelected="OnSelected"/>
+
+            <SubmitOrCancelButton OnSubmitClick="OnSubmit"/>
+        </section>
+    </section>
+</main>

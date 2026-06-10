@@ -1,0 +1,29 @@
+﻿.doc-border {
+    border: 1px solid black;
+}
+
+.input-border {
+    border: 3px solid rgb(30 58 138);
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 150%;
+    background: white;
+    table-layout: fixed;
+    border-spacing: 0;
+    border: 1px solid;
+}
+
+table tr td:first-of-type {
+    background-color: rgba(191, 219, 254, .6);
+}
+
+table tr th, td {
+    border: 1px solid;
+    width: 120px;
+    max-width: 120px;
+    text-align: left;
+    padding: 0 2rem;
+}

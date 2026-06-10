@@ -1,0 +1,329 @@
+﻿@page "/client/commercial/{CompanyId:int}"
+
+<LoadingPanel IsLoading="@LoadingHandler.IsLoading"/>
+
+<main class="flex flex-col gap-6 pb-10">
+    <div class="flex items-center gap-20">
+        <button class="w-fit flex items-center gap-2 bg-gray-800 text-white px-4 text-sm rounded-md"
+                @onclick="@(() => _navigationManager.NavigateTo("/clients"))">
+            <i class="ri-arrow-left-line"></i>
+            Back
+        </button>
+        <button class="w-fit flex items-center gap-2 bg-emerald-500 text-white px-4 text-sm rounded-md"
+                @onclick="@(() => _componentService.SwitchState(ref _editModalState))">
+            Edit
+        </button>
+    </div>
+
+    <section class="flex flex-col gap-2">
+
+        <div class="flex items-center gap-7">
+            <div class="flex items-center gap-3">
+                <span class="quicksand text-sm font-semibold mb-1">Status:</span>
+                @switch (CompanyProfile.ClientStatusId)
+                {
+                    case 1:
+                        <button class="uppercase text-xxxs tracking-wide bg-sky-200 text-sky-600 px-2 rounded">
+                            Prospect
+                        </button>
+                        break;
+                    case 2:
+                        <button class="uppercase text-xxxs tracking-wide bg-orange-200 text-orange-600 px-2 rounded">
+                            Client
+                        </button>
+                        break;
+                    case 3:
+                        <button class="uppercase text-xxxs tracking-wide bg-rose-200 text-rose-600 px-2 rounded">
+                            Cancelled
+                        </button>
+                        break;
+                }
+            </div>
+
+            <div class="flex items-center gap-3">
+                <span class="quicksand text-sm font-semibold">Referral Status:</span>
+                <span class="quicksand text-sm font-semibold">@CompanyProfile.ClientReferralStatus</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <span class="quicksand text-sm font-semibold mb-1">Broker:</span>
+                <span class="quicksand text-sm font-semibold mb-1">@CompanyProfile.Broker</span>
+            </div>
+
+        </div>
+
+        <section class="flex flex-wrap gap-3">
+
+            <div class="min-w-[20rem] flex flex-col gap-3 bg-white rounded-lg shadow-lg p-8">
+
+                <span class="quicksand font-semibold mb-2">Personal Details</span>
+
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Company Name:</span>
+                    <span class="text-sm nunito tracking-wider">@CompanyProfile.Description</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Reg No:</span>
+                    <span class="text-sm nunito tracking-wider">@CompanyProfile.RegNo</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Vat No:</span>
+                    <span class="text-sm nunito tracking-wider">@CompanyProfile.VatNo</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Email:</span>
+                    <span class="text-sm nunito tracking-wider">@CompanyProfile.Email</span>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Cell:</span>
+                    <span class="text-sm nunito tracking-wider">@CompanyProfile.Cell</span>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Contact Person:</span>
+                    <span class="text-sm nunito tracking-wider">@CompanyProfile.ContactPerson</span>
+                </div>
+            </div>
+
+            <div class="min-w-[20rem] flex flex-col gap-3 bg-white rounded-lg shadow-lg p-8">
+                <span class="quicksand font-semibold mb-2">Bank Details</span>
+
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Bank:</span>
+                    <span class="text-sm nunito tracking-wider">@CompanyProfile.Bank</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Acc Number:</span>
+                    <span class="text-sm nunito tracking-wider">@CompanyProfile.BankAccountNumber</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Acc Type:</span>
+                    <span class="text-sm nunito tracking-wider">@CompanyProfile.BankAccountType</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Branch Name:</span>
+                    <span class="text-sm nunito tracking-wider">@CompanyProfile.BranchName</span>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Branch Code:</span>
+                    <span class="text-sm nunito tracking-wider">@CompanyProfile.BranchCode</span>
+                </div>
+            </div>
+
+            <div class="min-w-[20rem] flex flex-col gap-3 bg-white rounded-lg shadow-lg p-8">
+                <span class="quicksand font-semibold mb-2">Address Details</span>
+
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Address One:</span>
+                    <span class="text-sm nunito tracking-wider">@CompanyProfile.AddressOne</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Address two:</span>
+                    <span class="text-sm nunito tracking-wider">@CompanyProfile.AddressTwo</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Address Three:</span>
+                    <span class="text-sm nunito tracking-wider">@CompanyProfile.AddressThree</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="flex flex-wrap gap-3">
+
+            <div class="min-w-[20rem] flex flex-col gap-3 bg-white rounded-lg shadow-lg p-8">
+
+                <span class="quicksand font-semibold mb-2">Current Policy</span>
+
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Insurer:</span>
+                    <span class="text-sm nunito tracking-wider">@CurrentInsurance?.Insurer</span>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Policy No:</span>
+                    <span class="text-sm nunito tracking-wider">@CurrentInsurance?.PolicyNumber</span>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Effective Date:</span>
+                    <span class="text-sm nunito tracking-wider">@CurrentInsurance?.EffectiveFrom.ToString("dd MMM yyyy")</span>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Type:</span>
+                    <span class="text-sm nunito tracking-wider">@CurrentInsurance?.InsuranceType</span>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Period:</span>
+                    <span class="text-sm nunito tracking-wider">@CurrentInsurance?.InsurancePeriod</span>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <span class="w-28 text-sm nunito tracking-wider">Total:</span>
+                    <span class="text-sm nunito tracking-wider">@CurrentInsurance?.Total.ToString("C")</span>
+                </div>
+
+            </div>
+
+            @if (QuotedInsurance is not null && QuotedInsurance.EffectiveFrom > DateTime.MinValue)
+            {
+                <div class="min-w-[20rem] flex flex-col gap-3 bg-white rounded-lg shadow-lg p-8">
+
+                    <div class="flex justify-between">
+                        <span class="w-fit uppercase text-xs tracking-wide bg-rose-400 text-white px-2 rounded mb-2">Quote</span>
+
+                    </div>
+
+
+                    <div class="flex items-center gap-6">
+                        <span class="w-28 text-sm nunito tracking-wider">Insurer:</span>
+                        <span class="text-sm nunito tracking-wider">@QuotedInsurance?.Insurer</span>
+                    </div>
+
+                    <div class="flex items-center gap-6">
+                        <span class="w-28 text-sm nunito tracking-wider">Policy No:</span>
+                        <span class="text-sm nunito tracking-wider">@QuotedInsurance?.PolicyNumber</span>
+                    </div>
+
+                    <div class="flex items-center gap-6">
+                        <span class="w-28 text-sm nunito tracking-wider">Effective Date:</span>
+                        <span class="text-sm nunito tracking-wider">@QuotedInsurance?.EffectiveFrom.ToString("dd MMM yyyy")</span>
+                    </div>
+
+                    <div class="flex items-center gap-6">
+                        <span class="w-28 text-sm nunito tracking-wider">Type:</span>
+                        <span class="text-sm nunito tracking-wider">@QuotedInsurance?.InsuranceType</span>
+                    </div>
+
+                    <div class="flex items-center gap-6">
+                        <span class="w-28 text-sm nunito tracking-wider">Period:</span>
+                        <span class="text-sm nunito tracking-wider">@QuotedInsurance?.InsurancePeriod</span>
+                    </div>
+
+                    <div class="flex items-center gap-6">
+                        <span class="w-28 text-sm nunito tracking-wider">Total:</span>
+                        <span class="text-sm nunito tracking-wider">@QuotedInsurance?.Total.ToString("C")</span>
+                    </div>
+                </div>
+            }
+
+        </section>
+    </section>
+
+<section class="flex flex-col gap-3">
+
+    <div class="flex justify-between">
+        <span class="quicksand text-sm font-semibold bg-sky-600 h-fit rounded-md px-3 text-white">
+            Policy History
+        </span>
+
+        @if (QuotedInsurance is null || QuotedInsurance?.EffectiveFrom.Date < DateTime.Now.Date)
+        {
+            <button class="flex items-center gap-2 bg-sky-600 text-white py-1 px-3 rounded-md text-sm"
+                    @onclick="@(() => _componentService.SwitchState(ref _addModalState))">
+                <i class="ri-add-line"></i>
+                Add Policy
+            </button>
+        }
+    </div>
+
+    <div class="shadow-lg rounded-lg overflow-h-xl w-full overflow-y-auto">
+        <table class="table-fixed border-collapse min-w-full divide-y divide-gray-200">
+            <thead class="bg-sky-600 text-white sticky top-0 z-10">
+            <tr>
+                <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Policy Number</th>
+                <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Amount</th>
+                <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Effective Date</th>
+                <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Ended</th>
+            </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+            @foreach (var item in HistoricInsurancePolicies)
+            {
+                <tr class="hover:bg-gray-100 group">
+                    <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.PolicyNumber</td>
+                    <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.Total.ToString("C")</td>
+                    <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.EffectiveFrom.ToString("dd MMM yyyy")</td>
+                    <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.EffectiveTo.ToString("dd MMM yyyy")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="flex flex-col gap-1">
+
+    <div class="flex justify-between">
+        <span class="quicksand text-sm font-semibold bg-emerald-600 h-fit rounded-md px-3 text-white">
+            Claims
+        </span>
+
+        <button class="flex items-center gap-2 bg-emerald-600 text-white mt-2 py-1 px-3 rounded-md text-sm"
+                @onclick="@(() => _componentService.SwitchState(ref _addClaimModalState))">
+            <i class="ri-add-line"></i>
+            Add Claim
+        </button>
+    </div>
+
+    <div class="shadow-lg rounded-lg overflow-h-xl w-full overflow-y-auto">
+        <table class="table-fixed border-collapse min-w-full divide-y divide-gray-200">
+            <thead class="bg-emerald-600 text-white sticky top-0 z-10">
+            <tr>
+                <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Description</th>
+                <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Status</th>
+                <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Type</th>
+                <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Policy Number</th>
+                <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Estimate</th>
+                <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Effective Date</th>
+                <th scope="col" class="sticky top-0 px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">Open</th>
+            </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+            @foreach (var item in Claims)
+            {
+                <tr class="hover:bg-gray-100 group">
+                    <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@(item.Description)</td>
+                    <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.ClaimStatus</td>
+                    <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.ClaimType</td>
+                    <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.ClaimNumber</td>
+                    <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.Estimate.ToString("C")</td>
+                    <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@item.EffectiveDate.ToString("dd MMM yyyy")</td>
+                    <td class="px-2 py-3 whitespace-nowrap text-xs font-medium text-gray-900 tw-ft-poppins tw-tr-border">@(item.Active ? "Open" : "Closed")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>
+</main>
+
+
+<WizardModal IsOpen="@_editModalState">
+    <Content>
+        @if (_editModalState)
+        {
+            <UpdateCommercialClientWizard
+                CompanyDetails="@CompanyProfile"
+                OnSubmitComplete="OnCommercialCreateCompleted"
+                OnCancel="@(() => _componentService.SwitchState(ref _editModalState))"/>
+        }
+    </Content>
+</WizardModal>
+
+<BasicModal Title="Add New Policy"
+            IsOpen="@_addModalState"
+            OnClose="@(() => _componentService.SwitchState(ref _addModalState))">
+
+    <Content>
+        @if (_addModalState)
+        {
+            <AddCommercialPolicy CompanyId="@CompanyId"
+                               OnSubmitComplete="OnPolicyCreateCompleted"
+                               OnCancel="@(() => _componentService.SwitchState(ref _addModalState))"/>
+        }
+    </Content>
+</BasicModal>

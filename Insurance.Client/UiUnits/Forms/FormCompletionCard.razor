@@ -1,0 +1,30 @@
+﻿
+
+<main class="flex w-fit">
+    <div class="flex justify-center items-center card-bg w-[28rem] h-[13rem] rounded-xl overflow-hidden">
+        <div class="flex flex-col justify-evenly bg-white w-[26rem] h-[11rem] rounded-xl p-2">
+            <div class="flex items-center justify-between">
+                <span>@Client.Name</span>
+                @if (Opened)
+                {
+                    <label class="h-fit uppercase text-xxxs tracking-wide bg-emerald-200 text-emerald-600 px-2 rounded">
+                        Opened
+                    </label>
+                }
+                else
+                {
+                    <label class="h-fit uppercase text-xxxs tracking-wide bg-amber-200 text-amber-600 px-2 rounded">
+                        Not Opened
+                    </label>
+                }
+            </div>
+            <ul class="steps steps-vertical lg:steps-horizontal text-sm">
+                @foreach (var item in DisplayForms)
+                {
+                    <li class="step @(item.Complete ? "step-success" : string.Empty)">@item.Description</li>
+                }
+            </ul>
+            <span class="text-xs">Sent: @Generated.ToString("dd MMM yyyy")</span>
+        </div>
+    </div>
+</main>

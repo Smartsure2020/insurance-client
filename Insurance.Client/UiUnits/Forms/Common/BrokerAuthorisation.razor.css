@@ -1,0 +1,67 @@
+﻿.doc-border {
+    border: 1px solid black;
+}
+
+.input-border {
+    border: 3px solid rgb(30 58 138);
+}
+
+.table-1 {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 150%;
+    background: white;
+    table-layout: fixed;
+    border-spacing: 0;
+    border: 1px solid;
+}
+
+    .table-1 tr td:first-of-type {
+        background-color: rgba(191, 219, 254, .6);
+    }
+
+    .table-1 tr th, td {
+        border: 1px solid;
+        max-width: 120px;
+        text-align: left;
+        padding: 0 2rem;
+    }
+
+.table-2 {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 150%;
+    background: white;
+    table-layout: fixed;
+    border-spacing: 0;
+    border: 1px solid;
+}
+
+.table-3 {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 150%;
+    background: white;
+    table-layout: fixed;
+    border-spacing: 0;
+}
+
+
+    .table-3 tr td:first-of-type {
+        background-color: rgba(191, 219, 254, .6);
+    }
+
+    .table-3 tr th, td {
+        border: 1px solid;
+        max-width: 120px;
+        text-align: left;
+        padding: 0 2rem;
+    }
+
+.table-2 thead th {
+    background-color: rgba(191, 219, 254, .6);
+}
+
+.table-3 thead th {
+    background-color: rgba(191, 219, 254, .6);
+}

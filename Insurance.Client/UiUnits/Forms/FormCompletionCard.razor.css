@@ -1,0 +1,5 @@
+﻿.card-bg {
+    background: linear-gradient(to right bottom, rgba(235, 239, 244, 1), rgba(235, 239, 244, 1));
+    backdrop-filter: blur(8.9px);
+    -webkit-backdrop-filter: blur(8.9px);
+}

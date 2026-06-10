@@ -1,0 +1,62 @@
+﻿.doc-border {
+    border: 1px solid black;
+}
+
+.input-border {
+    border: 3px solid rgb(30 58 138);
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 150%;
+    background: white;
+    table-layout: fixed;
+    border-spacing: 0;
+    border: 1px solid;
+}
+
+table tr td:first-of-type {
+    background-color: rgba(191, 219, 254, .6);
+}
+
+table tr th, td {
+    border: 1px solid;
+    width: 120px;
+    max-width: 120px;
+    text-align: left;
+    padding: 0 2rem;
+}
+
+.brd-light {
+    border: 1px solid rgb(148 163 184);
+    width: 170px;
+    padding: .2rem .5rem;
+}
+
+.brd-light-md {
+    border: 1px solid rgb(148 163 184);
+    width: 110px;
+    padding: .2rem .5rem;
+}
+
+.evenly-wide {
+    border: 1px solid rgb(148 163 184);
+    width: 45%;
+    text-align: center;
+}
+
+.evenly-wide-norder-brd {
+    width: 45%;
+}
+
+.brdr-light-sm {
+    border: 1px solid rgb(148 163 184);
+    min-width: 35px;
+}
+
+.brdr-light-xs {
+    border: 1px solid rgb(148 163 184);
+    min-width: 20px;
+    padding: .2rem .5rem;
+}
